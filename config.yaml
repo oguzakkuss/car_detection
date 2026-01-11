@@ -1,0 +1,152 @@
+audio:
+  enabled: true
+  sample_rate: 44100
+  volume: 0.7
+  warnings:
+    close:
+      duration_ms: 150
+      phrase: 'Warning: Close'
+      tone_freq: 660
+    critical:
+      duration_ms: 200
+      phrase: 'Critical: Brake'
+      tone_freq: 880
+    near:
+      duration_ms: 100
+      phrase: Vehicle ahead
+      tone_freq: 440
+calibration:
+  capture:
+    min_capture_interval_s: 1.0
+    num_images: 20
+  checkerboard:
+    pattern_size:
+    - 9
+    - 6
+    square_size_mm: 24
+  criteria:
+    epsilon: 0.001
+    max_iterations: 30
+  validation:
+    max_reprojection_error: 0.5
+cameras:
+  baseline_mm: 280
+  camera_indices:
+  - 0
+  - 1
+  fps: 30
+  resolution:
+    height: 720
+    width: 1280
+detection:
+  confidence_threshold: 0.4
+  fp16: false
+  input_size:
+  - 640
+  - 640
+  model_path: models/yolov8n.onnx
+  nms_threshold: 0.5
+  target_classes:
+  - person
+  - bicycle
+  - car
+  - motorcycle
+  - truck
+  use_gpu: false
+fusion:
+  ema_alpha: 0.3
+  median_filter_size: 5
+  min_valid_pixels: 10
+  roi_fraction: 0.4
+logging:
+  enabled: true
+  events_file: events.csv
+  log_detections: true
+  log_dir: logs
+  log_fps: true
+  log_level: INFO
+  log_warnings: true
+  telemetry_file: telemetry.json
+performance:
+  display_decimation: 1
+  max_latency_ms: 120
+  target_fps: 15
+  thread_optimization: true
+replay:
+  enabled: false
+  playback_speed: 1.0
+  video_left: data/recordings/left.mp4
+  video_right: data/recordings/right.mp4
+risk:
+  hysteresis:
+    lower_factor: 1.2
+  rate_limiting:
+    global_min_interval_s: 0.5
+    min_interval_s: 1.0
+  thresholds:
+    close_m: 5.0
+    critical_m: 3.0
+    critical_ttc_s: 1.5
+    near_m: 8.0
+  velocity_estimation:
+    min_delta_time: 0.1
+    window_frames: 5
+stereo:
+  calibration_file: data/calibration/stereo_calibration.npz
+  depth_range:
+    far_threshold_m: 25.0
+    max_m: 25.0
+    min_m: 0.7
+  disparity:
+    block_size: 11
+    disp12_max_diff: 1
+    min_disparity: 0
+    mode: sgbm
+    num_disparities: 128
+    pre_filter_cap: 63
+    speckle_range: 2
+    speckle_window_size: 200
+    uniqueness_ratio: 5
+  processing_resolution:
+    height: 540
+    width: 960
+  wls_filter:
+    enabled: true
+    lambda: 8000
+    sigma: 1.5
+tracking:
+  algorithm: sort
+  enabled: true
+  iou_threshold: 0.3
+  max_age: 30
+  min_hits: 3
+  min_track_duration: 0.5
+ui:
+  colors:
+    close:
+    - 0
+    - 165
+    - 255
+    critical:
+    - 0
+    - 0
+    - 255
+    near:
+    - 0
+    - 255
+    - 255
+    safe:
+    - 0
+    - 255
+    - 0
+  display_mode: both
+  enabled: true
+  overlay:
+    box_thickness: 2
+    font_scale: 0.6
+    font_thickness: 2
+  show_confidence: true
+  show_distance: true
+  show_fps: true
+  show_track_id: true
+  window_name: Stereo Vision Obstacle Detection

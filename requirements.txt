@@ -1,0 +1,50 @@
+# Stereo Vision Obstacle Detection System Requirements
+# Optimized for macOS M1/M2/M3 (Apple Silicon)
+# Compatible with Python 3.10, 3.11, and 3.12
+
+# Core Computer Vision
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+numpy>=1.26.0  # Compatible with Python 3.12
+
+# Deep Learning / ONNX Runtime
+# M1/M2/M3 Macs don't support CUDA - use standard ONNX Runtime
+# It will use Apple's Accelerate framework for optimization
+onnxruntime>=1.16.0
+
+# PyTorch (ARM64 optimized versions work automatically)
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Tracking
+filterpy>=1.4.5  # For Kalman filter in SORT
+scipy>=1.11.0
+
+# Audio
+# Note: PyAudio can be problematic on M1 Macs
+# sounddevice is recommended for Apple Silicon
+sounddevice>=0.4.6
+
+# Configuration
+PyYAML>=6.0
+
+# Logging and utilities
+pandas>=2.0.0
+tqdm>=4.65.0
+
+# Optional: GUI (if using PyQt instead of OpenCV)
+# PyQt5>=5.15.0
+
+# Development
+pytest>=7.4.0
+pytest-cov>=4.1.0
+black>=23.0.0
+flake8>=6.0.0
+
+# Notes for M1/M2/M3 Mac Users:
+# - ONNX Runtime will use Apple's Accelerate framework (CPU optimized)
+# - For better performance, consider using CoreML backend (experimental)
+# - OpenCV may use Metal acceleration automatically
+# - If you encounter issues with sounddevice, install portaudio first:
+#   brew install portaudio
+
