@@ -38,18 +38,27 @@ logs/
 *.log
 system.log
 
-# Data
-data/recordings/*.mp4
-data/recordings/*.avi
+# Media (Images and Videos - anywhere in the project)
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.MOV
+*.avi
+*.mkv
+*.webm
 
-# Models (keep directory structure)
+# Data
+data/recordings/
+
+# Models
+*.pt
+*.onnx
 models/*.pt
 models/*.onnx
-!models/.gitkeep
 
-# Calibration (keep structure)
+# Calibration
 data/calibration/*.npz
-!data/calibration/.gitkeep
 
 # Testing
 .pytest_cache/
@@ -63,4 +72,3 @@ htmlcov/
 # Temporary files
 *.tmp
 *.bak
-
